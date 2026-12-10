@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Barbell 1RM, Plate Loading &amp; Warm-Up Math Reference (MIT)</title>
   <meta name="description" content="Open-source 7-formula 1RM estimator, IPF/lb barbell plate solver, and progressive warm-up set reference — MIT companion to 1repmaxcalculator.app." />
+  <link rel="canonical" href="https://liuyan-wjy.github.io/barbell-1rm-plate-kit/" />
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
     * { box-sizing: border-box; }
@@ -25,6 +26,7 @@
     .nav-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 2rem; }
     .nav-links a { background: var(--card); border: 1px solid var(--border); padding: 0.45rem 0.8rem; border-radius: 8px; font-size: 0.9rem; }
     footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   </style>
 </head>
 <body>
@@ -68,7 +70,7 @@
       <div id="summary" style="margin-top:0.5rem; font-size:1.05rem;">
         <strong>7-Formula Average 1RM:</strong> 259.98 lb &middot; <strong>Plates per side for 225 lb:</strong> <span class="pill">2 &times; 45 lb</span>
       </div>
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr><th>Formula</th><th>Equation</th><th>Estimated 1RM</th></tr>
         </thead>
@@ -81,7 +83,7 @@
           <tr><td>O'Conner et al.</td><td>w &times; (1 + 0.025r)</td><td>253.13 lb</td></tr>
           <tr><td>Wathan</td><td>100w / (48.8 + 53.8e<sup>&minus;0.075r</sup>)</td><td>263.36 lb</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </section>
 
     <section class="grid">
@@ -107,7 +109,7 @@
 
     <section class="card">
       <h2>Reference Warm-Up Ramp Comparison (225 lb / 100 kg Target)</h2>
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr><th>Protocol</th><th>Progression</th><th>Best For</th></tr>
         </thead>
@@ -117,7 +119,7 @@
           <tr><td>Wendler 5/3/1</td><td>40% &times; 5 &rarr; 50% &times; 5 &rarr; 60% &times; 3</td><td>Training Max based cyclical strength blocks</td></tr>
           <tr><td>1RM Test Singles</td><td>Bar &rarr; 50% &rarr; 70% &rarr; 82% &rarr; 92% opener</td><td>Testing true single-rep maxes without excess fatigue</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <p style="margin-top:0.9rem; color: var(--muted);">
         Need percentage tables or lift-specific calibration? Explore the
         <a href="https://1repmaxcalculator.app/1rm-percentage-chart">1RM Percentage Chart</a>,
