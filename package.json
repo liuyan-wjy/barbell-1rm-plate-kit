@@ -1,0 +1,22 @@
+{
+  "name": "barbell-1rm-plate-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency 7-formula 1RM estimator, RTS RPE matrix, progressive barbell warm-up ramp generator, and minimum-plate solver.",
+  "type": "module",
+  "main": "src/barbell-math.mjs",
+  "scripts": {
+    "test": "node --test test/barbell-math.test.mjs"
+  },
+  "keywords": [
+    "one-rep-max",
+    "1rm",
+    "barbell",
+    "plate-calculator",
+    "warmup-calculator",
+    "rpe",
+    "powerlifting",
+    "strength-training"
+  ],
+  "homepage": "https://1repmaxcalculator.app/",
+  "license": "MIT"
+}

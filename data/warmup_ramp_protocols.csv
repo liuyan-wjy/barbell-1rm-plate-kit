@@ -1,0 +1,17 @@
+protocol,set_number,label,percent_of_target,reps,rest_seconds,example_225lb_weight,example_100kg_weight
+standard,1,Empty Bar,0,8-10,60,45,20
+standard,2,Set 2,45,5,60,100,45
+standard,3,Set 3,65,3,90,145,65
+standard,4,Set 4,80,2,120,180,80
+standard,5,Set 5,90,1,150,205,90
+quick,1,Empty Bar,0,8,45,45,20
+quick,2,Set 2,55,4,60,125,55
+quick,3,Set 3,80,2,90,180,80
+wendler531,1,5/3/1 Warm-Up 1,40,5,60,90,40
+wendler531,2,5/3/1 Warm-Up 2,50,5,60,115,50
+wendler531,3,5/3/1 Warm-Up 3,60,3,90,135,60
+maxTest,1,Empty Bar,0,8,60,45,20
+maxTest,2,Set 2,50,5,90,115,50
+maxTest,3,Set 3,70,3,120,160,70
+maxTest,4,Set 4,82,1,180,185,82.5
+maxTest,5,Opener,92,1,240,205,92.5

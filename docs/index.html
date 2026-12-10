@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Barbell 1RM, Plate Loading &amp; Warm-Up Math Reference (MIT)</title>
+  <meta name="description" content="Open-source 7-formula 1RM estimator, IPF/lb barbell plate solver, and progressive warm-up set reference — MIT companion to 1repmaxcalculator.app." />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1, h2, h3 { line-height: 1.25; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin-top: 0.5rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 1.5rem 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    input, select { width: 100%; padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: #0b1220; color: var(--text); font-size: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .pill { display: inline-block; padding: 0.18rem 0.55rem; margin: 0.15rem; border-radius: 999px; background: #0c4a6e; color: #e0f2fe; font-size: 0.85rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 1rem 0 2rem; }
+    .nav-links a { background: var(--card); border: 1px solid var(--border); padding: 0.45rem 0.8rem; border-radius: 8px; font-size: 0.9rem; }
+    footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Barbell 1RM, Plate Loading &amp; Warm-Up Math Reference</h1>
+    <p class="lead">
+      MIT-licensed JavaScript math reference and interactive verifier built as the open-source companion to
+      <a href="https://1repmaxcalculator.app/">1 Rep Max Calculator</a> — a free, ad-free, zero-login browser suite for strength lifters and coaches.
+    </p>
+
+    <nav class="nav-links" aria-label="Full Calculators">
+      <a href="https://1repmaxcalculator.app/">7-Formula 1RM Calculator</a>
+      <a href="https://1repmaxcalculator.app/plate-calculator">Barbell Plate Calculator</a>
+      <a href="https://1repmaxcalculator.app/warmup-calculator">Warm-Up Set Calculator</a>
+      <a href="https://1repmaxcalculator.app/rpe-calculator">RPE / RIR Calculator</a>
+      <a href="https://1repmaxcalculator.app/1rm-percentage-chart">1RM Percentage Chart</a>
+      <a href="https://1repmaxcalculator.app/bench-press-calculator">Bench Press Max</a>
+      <a href="https://1repmaxcalculator.app/squat-max-calculator">Squat Max</a>
+      <a href="https://1repmaxcalculator.app/deadlift-max-calculator">Deadlift Max</a>
+    </nav>
+
+    <section class="card">
+      <h2>Interactive 7-Formula 1RM &amp; Minimum-Plate Solver</h2>
+      <div class="grid">
+        <div>
+          <label for="weight">Lifted Weight</label>
+          <input id="weight" type="number" value="225" min="1" step="2.5" />
+        </div>
+        <div>
+          <label for="reps">Reps (1–20)</label>
+          <input id="reps" type="number" value="5" min="1" max="20" step="1" />
+        </div>
+        <div>
+          <label for="unit">Unit &amp; Standard Bar</label>
+          <select id="unit">
+            <option value="lb" selected>lb (45 lb Olympic bar)</option>
+            <option value="kg">kg (20 kg IPF bar)</option>
+          </select>
+        </div>
+      </div>
+      <div id="summary" style="margin-top:0.5rem; font-size:1.05rem;">
+        <strong>7-Formula Average 1RM:</strong> 259.98 lb &middot; <strong>Plates per side for 225 lb:</strong> <span class="pill">2 &times; 45 lb</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Formula</th><th>Equation</th><th>Estimated 1RM</th></tr>
+        </thead>
+        <tbody id="formulaRows">
+          <tr><td>Epley</td><td>w &times; (1 + r / 30)</td><td>262.50 lb</td></tr>
+          <tr><td>Brzycki</td><td>w &times; 36 / (37 &minus; r)</td><td>253.13 lb</td></tr>
+          <tr><td>Lombardi</td><td>w &times; r<sup>0.10</sup></td><td>264.29 lb</td></tr>
+          <tr><td>Lander</td><td>100w / (101.3 &minus; 2.67123r)</td><td>255.85 lb</td></tr>
+          <tr><td>Mayhew et al.</td><td>100w / (52.2 + 41.9e<sup>&minus;0.055r</sup>)</td><td>267.61 lb</td></tr>
+          <tr><td>O'Conner et al.</td><td>w &times; (1 + 0.025r)</td><td>253.13 lb</td></tr>
+          <tr><td>Wathan</td><td>100w / (48.8 + 53.8e<sup>&minus;0.075r</sup>)</td><td>263.36 lb</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Minimum-Plate Loading Math</h3>
+        <p>
+          Forward loading solves <code>(Target &minus; Bar &minus; Collars) / 2</code> per side using standard lb
+          (<code>45, 35, 25, 10, 5, 2.5</code>) or IPF kg (<code>25, 20, 15, 10, 5, 2.5, 1.25</code>) sets.
+          For custom gym inventories (e.g., skipping 35 lb plates or adding 5 kg IPF collars) plus a tap-to-count
+          reverse loader, use the full <a href="https://1repmaxcalculator.app/plate-calculator">Barbell Plate Calculator</a>.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Progressive Warm-Up Ramps</h3>
+        <p>
+          A standard 5-set barbell ramp tapers volume as load rises: Empty Bar (8&ndash;10 reps) &rarr; 45% (5) &rarr;
+          65% (3) &rarr; 80% (2) &rarr; 90% (1). Deadlifts start at 135 lb / 60 kg so the bar sits at regulation floor
+          height. Generate exact plates and rest timers on the
+          <a href="https://1repmaxcalculator.app/warmup-calculator">Barbell Warm-Up Set Calculator</a>.
+        </p>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Reference Warm-Up Ramp Comparison (225 lb / 100 kg Target)</h2>
+      <table>
+        <thead>
+          <tr><th>Protocol</th><th>Progression</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Standard 5-Set</td><td>Bar &rarr; 45% &rarr; 65% &rarr; 80% &rarr; 90%</td><td>Daily heavy compound sets (squat, bench, press)</td></tr>
+          <tr><td>Quick 3-Set</td><td>Bar &rarr; 55% &rarr; 80%</td><td>Time-constrained or secondary barbell lifts</td></tr>
+          <tr><td>Wendler 5/3/1</td><td>40% &times; 5 &rarr; 50% &times; 5 &rarr; 60% &times; 3</td><td>Training Max based cyclical strength blocks</td></tr>
+          <tr><td>1RM Test Singles</td><td>Bar &rarr; 50% &rarr; 70% &rarr; 82% &rarr; 92% opener</td><td>Testing true single-rep maxes without excess fatigue</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:0.9rem; color: var(--muted);">
+        Need percentage tables or lift-specific calibration? Explore the
+        <a href="https://1repmaxcalculator.app/1rm-percentage-chart">1RM Percentage Chart</a>,
+        <a href="https://1repmaxcalculator.app/rpe-calculator">RPE Calculator</a>,
+        <a href="https://1repmaxcalculator.app/bench-press-calculator">Bench Press Max Calculator</a>,
+        <a href="https://1repmaxcalculator.app/squat-max-calculator">Squat Max Calculator</a>, and
+        <a href="https://1repmaxcalculator.app/deadlift-max-calculator">Deadlift Max Calculator</a>.
+      </p>
+    </section>
+
+    <footer>
+      Source code &amp; CSV datasets (MIT): <a href="https://github.com/liuyan-wjy/barbell-1rm-plate-kit">github.com/liuyan-wjy/barbell-1rm-plate-kit</a> &middot;
+      Live browser app: <a href="https://1repmaxcalculator.app/">1repmaxcalculator.app</a>
+    </footer>
+  </main>
+
+  <script>
+    const FORMULAS = [
+      ["Epley", "w × (1 + r / 30)", (w, r) => (r === 1 ? w : w * (1 + r / 30))],
+      ["Brzycki", "w × 36 / (37 − r)", (w, r) => (r === 1 ? w : (w * 36) / (37 - r))],
+      ["Lombardi", "w × r^0.10", (w, r) => (r === 1 ? w : w * Math.pow(r, 0.1))],
+      ["Lander", "100w / (101.3 − 2.67123r)", (w, r) => (r === 1 ? w : (100 * w) / (101.3 - 2.67123 * r))],
+      ["Mayhew et al.", "100w / (52.2 + 41.9e^(-0.055r))", (w, r) => (r === 1 ? w : (100 * w) / (52.2 + 41.9 * Math.exp(-0.055 * r)))],
+      ["O'Conner et al.", "w × (1 + 0.025r)", (w, r) => (r === 1 ? w : w * (1 + 0.025 * r))],
+      ["Wathan", "100w / (48.8 + 53.8e^(-0.075r))", (w, r) => (r === 1 ? w : (100 * w) / (48.8 + 53.8 * Math.exp(-0.075 * r)))],
+    ];
+    function solvePlates(target, unit) {
+      const bar = unit === "kg" ? 20 : 45;
+      const plates = unit === "kg" ? [25, 20, 15, 10, 5, 2.5, 1.25] : [45, 35, 25, 10, 5, 2.5];
+      let rem = Math.max(0, (target - bar) / 2);
+      const out = [];
+      for (const p of plates) {
+        const c = Math.floor((rem + 1e-6) / p);
+        if (c > 0) { out.push(`${c} × ${p} ${unit}`); rem -= c * p; }
+      }
+      return out.length ? out : ["Empty bar"];
+    }
+    function render() {
+      const w = Math.max(1, parseFloat(document.getElementById("weight").value) || 225);
+      const r = Math.min(20, Math.max(1, parseInt(document.getElementById("reps").value, 10) || 5));
+      const unit = document.getElementById("unit").value;
+      let sum = 0;
+      const rows = FORMULAS.map(([name, eq, fn]) => {
+        const val = fn(w, r);
+        sum += val;
+        return `<tr><td>${name}</td><td>${eq}</td><td>${val.toFixed(2)} ${unit}</td></tr>`;
+      }).join("");
+      document.getElementById("formulaRows").innerHTML = rows;
+      const avg = (sum / FORMULAS.length).toFixed(2);
+      const pills = solvePlates(w, unit).map((x) => `<span class="pill">${x}</span>`).join("");
+      document.getElementById("summary").innerHTML =
+        `<strong>7-Formula Average 1RM:</strong> ${avg} ${unit} &middot; <strong>Plates per side for ${w} ${unit}:</strong> ${pills}`;
+    }
+    ["weight", "reps", "unit"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+  </script>
+</body>
+</html>
