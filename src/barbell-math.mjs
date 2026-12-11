@@ -83,15 +83,34 @@ export function solvePlatesPerSide(targetWeight, options = {}) {
     };
   }
 
-  let remainingPerSide = (targetWeight - baseWeight) / 2;
-  const perSide = [];
-  for (const plate of available) {
-    const count = Math.floor((remainingPerSide + 1e-6) / plate);
-    if (count > 0) {
-      perSide.push({ plate, count });
-      remainingPerSide -= count * plate;
+  // Exact minimum-plate search in 0.05-unit steps (handles 1.25 / 0.5 plates).
+  // Finds the heaviest per-side load that does not exceed the target, using the
+  // fewest plates; ties prefer larger plates. A greedy pass can undershoot
+  // (e.g. 175 lb with 45/35/25 plates: greedy 135, exact 165).
+  const SCALE = 20;
+  const sideUnits = Math.floor(((targetWeight - baseWeight) / 2) * SCALE + 1e-6);
+  const units = available.map((p) => Math.round(p * SCALE)).filter((u) => u > 0);
+  const INF = Number.MAX_SAFE_INTEGER;
+  const dp = new Array(sideUnits + 1).fill(INF);
+  dp[0] = 0;
+  for (let v = 1; v <= sideUnits; v++) {
+    for (const u of units) {
+      if (u <= v && dp[v - u] + 1 < dp[v]) dp[v] = dp[v - u] + 1;
     }
   }
+  let best = sideUnits;
+  while (best > 0 && dp[best] === INF) best--;
+  const counts = new Map();
+  let cur = best;
+  while (cur > 0) {
+    const idx = units.findIndex((u) => u <= cur && dp[cur - u] === dp[cur] - 1);
+    const plate = available[idx];
+    counts.set(plate, (counts.get(plate) ?? 0) + 1);
+    cur -= units[idx];
+  }
+  const perSide = available
+    .filter((p) => counts.has(p))
+    .map((plate) => ({ plate, count: counts.get(plate) }));
   const perSideSum = perSide.reduce((acc, item) => acc + item.plate * item.count, 0);
   const loadedWeight = Number((baseWeight + perSideSum * 2).toFixed(2));
   return {
@@ -154,10 +173,13 @@ export function generateWarmupSets(workingWeight, options = {}) {
       ? deadliftFloor
       : Math.max(deadliftFloor, roundToStep(workingWeight * s.pct, stepIncrement));
     const platePlan = solvePlatesPerSide(weight, { unit, barWeight, plates: options.plates });
+    // Report the weight the listed plates actually load, so a set is never
+    // labelled heavier than its plates (e.g. 185 lb with only 45s = 135 lb).
     return {
       label: s.label,
       percent: Math.round(s.pct * 100),
-      weight,
+      weight: platePlan.loadedWeight,
+      requestedWeight: weight,
       reps: s.reps,
       restSec: s.restSec,
       platesPerSide: platePlan.perSide,

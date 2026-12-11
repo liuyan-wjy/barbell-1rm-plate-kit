@@ -67,3 +67,22 @@ test("Deadlift warm-up starts at 135 lb floor height instead of empty 45 lb bar"
   assert.equal(sets.length, 5);
   assert.ok(sets[4].weight >= 320 && sets[4].weight <= 335);
 });
+
+test("Warm-up weights always equal what the listed plates load", () => {
+  const sets = generateWarmupSets(225, { unit: "lb", protocol: "maxTest", plates: [45] });
+  for (const s of sets) {
+    const perSide = s.platesPerSide.reduce((a, p) => a + p.plate * p.count, 0);
+    assert.equal(s.weight, 45 + perSide * 2, `${s.label} label must match plates`);
+  }
+  assert.equal(sets[3].requestedWeight, 185);
+  assert.equal(sets[3].weight, 135);
+});
+
+test("Exact solver beats greedy when a smaller plate set fits better", () => {
+  const r = solvePlatesPerSide(175, { unit: "lb", barWeight: 45, plates: [45, 35, 25] });
+  assert.equal(r.loadedWeight, 165);
+  assert.deepEqual(r.perSide, [
+    { plate: 35, count: 1 },
+    { plate: 25, count: 1 },
+  ]);
+});

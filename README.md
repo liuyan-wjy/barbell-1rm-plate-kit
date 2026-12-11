@@ -11,7 +11,7 @@ Zero-dependency JavaScript (ESM) reference library, CSV benchmarks, and interact
    Implements Epley, Brzycki, Lombardi, Lander, Mayhew et al., O'Conner et al., and Wathan side-by-side plus their unweighted 7-formula average (returning exact weight lifted at `reps === 1`).
 2. **RTS RPE / RIR Load Matrix**
    Standard Mike Tuchscherer / RTS percentage table (`reps 1–10`, `RPE 6.5–10.0` in `0.5` steps) matching the full [RPE Calculator](https://1repmaxcalculator.app/rpe-calculator).
-3. **Greedy Minimum-Plate Barbell Loader**
+3. **Exact Minimum-Plate Barbell Loader**
    Computes exact plates per side via `(target - bar - collars) / 2` with configurable bar weights (`45/35/55/15 lb` or `20/15/25/10 kg`), IPF `5 kg` / `5 lb` collar pairs, and gym-specific plate inventories (e.g., gyms without `35 lb` plates). See the full visual & reverse counter on the [Barbell Plate Calculator](https://1repmaxcalculator.app/plate-calculator).
 4. **Progressive Barbell Warm-Up Ramp Generator**
    Generates tapering warm-up sets with rest intervals and per-side plates across four protocols (`standard`, `quick`, `wendler531`, `maxTest`), deadlift floor-height adjustment (`135 lb / 60 kg` start), and optional easy-plate rounding. Interactive version: [Barbell Warm-Up Set Calculator](https://1repmaxcalculator.app/warmup-calculator).

@@ -149,13 +149,23 @@
     function solvePlates(target, unit) {
       const bar = unit === "kg" ? 20 : 45;
       const plates = unit === "kg" ? [25, 20, 15, 10, 5, 2.5, 1.25] : [45, 35, 25, 10, 5, 2.5];
-      let rem = Math.max(0, (target - bar) / 2);
-      const out = [];
-      for (const p of plates) {
-        const c = Math.floor((rem + 1e-6) / p);
-        if (c > 0) { out.push(`${c} × ${p} ${unit}`); rem -= c * p; }
+      // Exact minimum-plate search (same as src/barbell-math.mjs), in 0.05 steps.
+      const S = 20, side = Math.max(0, Math.floor(((target - bar) / 2) * S + 1e-6));
+      const us = plates.map((p) => Math.round(p * S)), dp = new Array(side + 1).fill(Infinity);
+      dp[0] = 0;
+      for (let v = 1; v <= side; v++) for (const u of us) if (u <= v && dp[v - u] + 1 < dp[v]) dp[v] = dp[v - u] + 1;
+      let cur = side;
+      while (cur > 0 && dp[cur] === Infinity) cur--;
+      const loaded = bar + (cur / S) * 2, cnt = {};
+      while (cur > 0) {
+        const i = us.findIndex((u) => u <= cur && dp[cur - u] === dp[cur] - 1);
+        cnt[plates[i]] = (cnt[plates[i]] || 0) + 1;
+        cur -= us[i];
       }
-      return out.length ? out : ["Empty bar"];
+      const out = plates.filter((p) => cnt[p]).map((p) => `${cnt[p]} × ${p} ${unit}`);
+      if (!out.length) out.push("Empty bar");
+      if (Math.abs(loaded - target) > 1e-6) out.push(`loads ${loaded} ${unit}`);
+      return out;
     }
     function render() {
       const w = Math.max(1, parseFloat(document.getElementById("weight").value) || 225);
