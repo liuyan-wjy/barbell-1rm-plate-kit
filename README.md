@@ -49,10 +49,14 @@ npm test
 ## Full Companion Calculators
 
 - [1 Rep Max Calculator (7 Formulas)](https://1repmaxcalculator.app/) — compare Epley, Brzycki, Lombardi, Lander, Mayhew, O'Conner, and Wathan live
+- [Strength Standards Calculator](https://1repmaxcalculator.app/strength-standards-calculator) — rank Back Squat, Bench Press, Deadlift, and Overhead Press from Beginner to Elite by bodyweight with lift symmetry & DOTS
+- [Wendler 5/3/1 Calculator](https://1repmaxcalculator.app/531-calculator) — 4-week wave builder with 85%/90%/100% Training Max, BBB, FSL, 5's PRO, AMRAP Rep-PR estimator & printable 2×2 sheet
+- [DOTS Powerlifting Score Calculator](https://1repmaxcalculator.app/dots-calculator) — official DOTS, IPF GL Points, Wilks, and reverse target-total solver
+- [Smolov Jr 3-Week Calculator](https://1repmaxcalculator.app/smolov-jr-calculator) — 12-session bench & squat peaking cycle with custom weekly jumps and plates per side
 - [Barbell Plate Calculator](https://1repmaxcalculator.app/plate-calculator) — forward plates-per-side + reverse plate counter + IPF/IWF color chart
 - [Barbell Warm-Up Set Calculator](https://1repmaxcalculator.app/warmup-calculator) — progressive warm-up sets, rest timers, deadlift floor-height start
 - [RPE & RIR Calculator](https://1repmaxcalculator.app/rpe-calculator) — convert reps @ RPE to estimated 1RM and target working loads
-- [1RM Percentage Chart](https://1repmaxcalculator.app/1rm-percentage-chart) — 50%–100% training load table and rep-max inversions
+- [1RM Percentage Chart](https://1repmaxcalculator.app/1rm-percentage-chart) — printable 50%–100% training load matrix in lb & kg
 - [Bench Press Max Calculator](https://1repmaxcalculator.app/bench-press-calculator) | [Squat Max Calculator](https://1repmaxcalculator.app/squat-max-calculator) | [Deadlift Max Calculator](https://1repmaxcalculator.app/deadlift-max-calculator)
 
 ## License
